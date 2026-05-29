@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuentos para cada emoción | Pequeños Corazones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream:      #FFF8F0;
+      --warm-dark:  #3D2B1F;
+      --warm-mid:   #7B5E52;
+      --warm-light: #F5E6D8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--warm-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 520px;
+      overflow: hidden;
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(20, 8, 0, 0.55) 0%,
+        rgba(40, 18, 5, 0.40) 55%,
+        rgba(255, 248, 240, 0.0) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 20px 120px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.40);
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 22px 9px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      animation: fadeUp 0.9s ease 0.15s both;
+    }
+
+    .hero-logo {
+      height: 34px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(38px, 8vw, 84px);
+      color: #fff;
+      text-shadow: 0 3px 24px rgba(0, 0, 0, 0.45);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      animation: fadeUp 0.9s ease 0.3s both;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2.4vw, 22px);
+      color: rgba(255, 255, 255, 0.93);
+      max-width: 560px;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      line-height: 1.5;
+      animation: fadeUp 0.9s ease 0.45s both;
+    }
+
+    /* stats pill */
+    .hero-stats {
+      margin-top: 36px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.9s ease 0.6s both;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.30);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* scroll arrow */
+    .hero-arrow {
+      position: absolute;
+      bottom: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: rgba(255,255,255,0.75);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      animation: bounceArrow 2.2s ease-in-out infinite;
+      text-decoration: none;
+    }
+
+    .hero-arrow svg {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    /* wave at bottom of hero */
+    .hero-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    /* ─────────────────────────────────────────
+       MAIN SECTION
+    ───────────────────────────────────────── */
+    .section-main {
+      background: var(--cream);
+      padding: 64px 5% 96px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-label {
+      display: inline-block;
+      background: var(--warm-light);
+      color: var(--warm-mid);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(28px, 4.5vw, 52px);
+      color: var(--warm-dark);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--warm-mid);
+      font-size: 17px;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* ─────────────────────────────────────────
+       CARDS GRID
+    ───────────────────────────────────────── */
+    .emociones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* centra la última fila si tiene 2 tarjetas solas */
+    @media (min-width: 900px) {
+      .emociones-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .card:nth-child(4) { grid-column: 1; }
+      .card:nth-child(5) { grid-column: 2; }
+    }
+
+    .card {
+      border-radius: 28px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 36px rgba(61, 43, 31, 0.10);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-9px) scale(1.015);
+      box-shadow: 0 22px 60px rgba(61, 43, 31, 0.17);
+    }
+
+    /* image */
+    .card-img {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+
+    .card:hover .card-img img {
+      transform: scale(1.07);
+    }
+
+    /* floating emoji badge on image */
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      background: white;
+    }
+
+    /* colored accent strip under image */
+    .card-strip {
+      height: 6px;
+      width: 100%;
+    }
+
+    /* body */
+    .card-body {
+      padding: 22px 24px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 14.5px;
+      color: var(--warm-mid);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* story box */
+    .story-box {
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 2px solid transparent;
+      margin-top: auto;
+    }
+
+    .story-name {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--warm-dark);
+    }
+
+    .story-dur {
+      font-size: 12.5px;
+      color: var(--warm-mid);
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* proximamente */
+    .prox-box {
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: auto;
+    }
+
+    /* ─────────────────────────────────────────
+       EMOTION THEMES
+    ───────────────────────────────────────── */
+
+    /* Alegría — amarillo sol */
+    .card-alegria .card-strip  { background: linear-gradient(90deg, #FFD400, #FFB300); }
+    .card-alegria .card-title  { color: #C87A00; }
+    .card-alegria .story-box   { background: #FFFAE6; border-color: #FFE566; }
+    .card-alegria .btn         { background: linear-gradient(135deg, #FFD400, #FFAB00); color: #4A2E00; }
+    .card-alegria .prox-box    { background: #FFFAE6; color: #A06800; }
+
+    /* Tristeza — azul cielo */
+    .card-tristeza .card-strip { background: linear-gradient(90deg, #5BB8F5, #3E9CE0); }
+    .card-tristeza .card-title { color: #1A6B9A; }
+    .card-tristeza .story-box  { background: #EBF7FF; border-color: #AADCF9; }
+    .card-tristeza .btn        { background: linear-gradient(135deg, #5BB8F5, #3490D6); color: #00294A; }
+    .card-tristeza .prox-box   { background: #EBF7FF; color: #1A6B9A; }
+
+    /* Amor — rosa dulce */
+    .card-amor .card-strip     { background: linear-gradient(90deg, #FF6B9D, #FF4D8D); }
+    .card-amor .card-title     { color: #C0245E; }
+    .card-amor .story-box      { background: #FFF0F5; border-color: #FFB3C6; }
+    .card-amor .btn            { background: linear-gradient(135deg, #FF6B9D, #E8406C); color: #4A0020; }
+    .card-amor .prox-box       { background: #FFF0F5; color: #C0245E; }
+
+    /* Enfado — naranja intenso */
+    .card-enfado .card-strip   { background: linear-gradient(90deg, #FF6825, #F04D0E); }
+    .card-enfado .card-title   { color: #B83B00; }
+    .card-enfado .story-box    { background: #FFF3EC; border-color: #FFB085; }
+    .card-enfado .btn          { background: linear-gradient(135deg, #FF6825, #E84E08); color: #3A1000; }
+    .card-enfado .prox-box     { background: #FFF3EC; color: #B83B00; }
+
+    /* Miedo — morado mágico */
+    .card-miedo .card-strip    { background: linear-gradient(90deg, #9B6BE0, #7B4DC9); }
+    .card-miedo .card-title    { color: #5A3A8A; }
+    .card-miedo .story-box     { background: #F5F0FF; border-color: #C3B1E1; }
+    .card-miedo .btn           { background: linear-gradient(135deg, #9B6BE0, #7845C4); color: #1E0848; }
+    .card-miedo .prox-box      { background: #F5F0FF; color: #5A3A8A; }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      background: var(--warm-dark);
+      padding: 56px 24px 48px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Fredoka One', cursive;
+      font-size: 28px;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .footer-text {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 15px;
+      max-width: 480px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+
+    .footer-yt {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FF0000;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 15px;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 4px;
+    }
+
+    .footer-yt:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba(255, 0, 0, 0.40);
+    }
+
+    .footer-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255,255,255,0.20);
+      color: rgba(255,255,255,0.85);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* ─────────────────────────────────────────
+       ANIMATIONS
+    ───────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounceArrow {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .section-main { padding: 48px 4% 72px; }
+      .emociones-grid { gap: 24px; }
+      .hero-stats { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HERO  —  vídeo a pantalla completa
+══════════════════════════════════════════ -->
+<header class="hero">
+
+  <video autoplay muted loop playsinline>
+    <source src="video%20hero.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-overlay">
+
+    <div class="hero-badge">
+      <img src="Logo%20transparente.png" alt="Logo Universo Tigalma" class="hero-logo">
+      Canal de cuentos infantiles
+    </div>
+
+    <h1>Cuentos para<br>cada emoción</h1>
+
+    <p class="hero-sub">
+      Historias suaves para acompañar el corazón<br>de los más pequeños
+    </p>
+
+    <div class="hero-stats">
+      <span class="hero-stat">🌈 5 emociones</span>
+      <span class="hero-stat">📖 3 cuentos disponibles</span>
+      <span class="hero-stat">✨ Más historias en camino</span>
+    </div>
+
+  </div>
+
+  <a class="hero-arrow" href="#emociones" aria-label="Ver cuentos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </a>
+
+  <!-- ola de transición al contenido -->
+  <svg class="hero-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#FFF8F0" d="M0,45 C240,90 480,0 720,45 C960,90 1200,0 1440,45 L1440,90 L0,90 Z"/>
+  </svg>
+
+</header>
+
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN PRINCIPAL — tarjetas de emociones
+══════════════════════════════════════════ -->
+<main class="section-main" id="emociones">
+
+  <div class="section-header">
+    <div class="section-label">Elige una emoción</div>
+    <h2>Cada emoción tiene<br>su propio cuento ✨</h2>
+    <p>Aquí encontrarás historias que ayudan a los niños a comprender, nombrar y abrazar todo lo que sienten.</p>
+  </div>
+
+  <div class="emociones-grid">
+
+    <!-- ── ALEGRÍA ── -->
+    <article class="card card-alegria">
+      <div class="card-img">
+        <img src="alegria.png" alt="Alegría — niña feliz">
+        <div class="card-badge">😊</div>
+      </div>
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-title">Alegría</div>
+        <p class="card-desc">Cuentos para celebrar los momentos felices y las pequeñas sorpresas de la vida.</p>
+        <div class="story-box">
+          <div class="story-name">La sorpresa más bonita de Sofía</div>
+          <div class="story-dur">⏱ Aprox. 5 minutos</div>
+          <a class="btn" href="https://youtu.be/I-VAZphwt9A?si=meMuQGbKtiSkVvMM" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Ver cuento
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── TRISTEZA ── -->
+    <article class="card card-tristeza">
+      <div class="card-img">
+        <img src="tristeza.png" alt="Tristeza — niño triste">
+        <div class="card-badge">💧</div>
+      </div>
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-title">Tristeza</div>
+        <p class="card-desc">Cuentos para acompañar las lágrimas y descubrir que todas las emociones son importantes.</p>
+        <div class="story-box">
+          <div class="story-name">Lía y la gotita azul</div>
+          <div class="story-dur">⏱ Aprox. 5 minutos</div>
+          <a class="btn" href="https://youtu.be/RZ5VrIr1p-4" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Ver cuento
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── AMOR ── -->
+    <article class="card card-amor">
+      <div class="card-img">
+        <img src="amor.png" alt="Amor — corazones y cariño">
+        <div class="card-badge">💗</div>
+      </div>
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-title">Amor</div>
+        <p class="card-desc">Historias sobre el cariño, la amistad, los abrazos y los vínculos que nos unen.</p>
+        <div class="prox-box">🌸 Nuevos cuentos próximamente</div>
+      </div>
+    </article>
+
+    <!-- ── ENFADO ── -->
+    <article class="card card-enfado">
+      <div class="card-img">
+        <img src="enfado.png" alt="Enfado — niño enfadado">
+        <div class="card-badge">😤</div>
+      </div>
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-title">Enfado</div>
+        <p class="card-desc">Cuentos para comprender la rabia y aprender a expresarla de una forma saludable.</p>
+        <div class="story-box">
+          <div class="story-name">Alex y la nube de tormenta</div>
+          <div class="story-dur">⏱ Aprox. 5 minutos</div>
+          <a class="btn" href="https://youtu.be/UWbnA3sWzI4?si=-JZZCaBvlNc6MHR5" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Ver cuento
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── MIEDO ── -->
+    <article class="card card-miedo">
+      <div class="card-img">
+        <img src="miedo.jpeg" alt="Miedo — personaje asustado">
+        <div class="card-badge">🌙</div>
+      </div>
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-title">Miedo</div>
+        <p class="card-desc">Historias para acompañar los sustos y los momentos en los que necesitamos valor.</p>
+        <div class="prox-box">⭐ Nuevos cuentos próximamente</div>
+      </div>
+    </article>
+
+  </div>
+
+</main>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">📚 Cuentos para cada emoción</div>
+  <p class="footer-text">
+    Todas las emociones son importantes.<br>
+    Aquí estamos para acompañar a los más pequeños con historias llenas de amor y ternura.
+  </p>
+  <a class="footer-yt" href="https://www.youtube.com/@UniversoTigalma" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="22" height="22">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg>
+    Universo Tigalma
+  </a>
+  <div class="footer-pill" style="margin-top:20px">💛 Pequeños Corazones</div>
+</footer>
+
+</body>
+</html>
